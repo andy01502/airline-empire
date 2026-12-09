@@ -12,3 +12,29 @@ for (const [destination, image] of Object.entries(destinationPhotoOverrides)) {
 
 renderRoutes();
 wireImageFallbacks();
+
+// Capture the setup form before the older game.js submit handler. This also
+// avoids a typo in that handler's getElementById call preventing startup.
+document.addEventListener('submit', event => {
+  if (event.target.id !== 'nameSetupForm') return;
+  event.preventDefault();
+  event.stopImmediatePropagation();
+
+  const input = document.getElementById('airlineNameInput');
+  const error = document.getElementById('nameSetupError');
+  const name = input.value.trim().replace(/\s+/g, ' ').slice(0, 40);
+  if (name.length < 2) {
+    error.textContent = 'Please enter at least 2 characters.';
+    input.focus();
+    return;
+  }
+
+  game.airlineName = name;
+  localStorage.setItem('airlineEmpireName', name);
+  game.news = [{ text: `${name} opened for business.`, month: 'Jan 2027' }];
+  document.getElementById('airlineName').textContent = name;
+  document.getElementById('nameSetup').classList.add('hidden');
+  saveGame();
+  update();
+  toast(`${name} is ready for takeoff`);
+}, true);
