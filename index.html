@@ -19,49 +19,22 @@
       <button class="nav-btn" data-page="world">◎ <span>World</span></button>
     </nav>
   </aside>
-
   <main>
-    <header class="topbar">
-      <div><p class="eyebrow">OPERATIONS OVERVIEW</p><h1 id="pageTitle">Dashboard</h1></div>
-      <div class="top-actions">
-        <div class="month-chip"><small>CURRENT MONTH</small><strong id="monthLabel">Jan 2027</strong></div>
-        <button id="endMonth" class="primary">End month <span>→</span></button>
-      </div>
-    </header>
-
+    <header class="topbar"><div><p class="eyebrow">OPERATIONS OVERVIEW</p><h1 id="pageTitle">Dashboard</h1></div><div class="top-actions"><div class="month-chip"><small>CURRENT MONTH</small><strong id="monthLabel">Jan 2027</strong></div><button id="endMonth" class="primary">End month <span>→</span></button></div></header>
     <section id="dashboard" class="page active">
-      <div class="stat-grid">
-        <article class="stat"><span>Available cash</span><strong id="cash">£10,000,000</strong><small id="profitTrend">Start-up position</small></article>
-        <article class="stat"><span>Reputation</span><strong id="reputation">50</strong><small id="reputationLabel">Growing airline</small></article>
-        <article class="stat"><span>Fleet</span><strong id="fleetCount">0 aircraft</strong><small id="utilization">No aircraft operating</small></article>
-        <article class="stat"><span>Network</span><strong id="routeCount">0 routes</strong><small id="networkScore">Build your network</small></article>
-      </div>
-
-      <div class="dashboard-grid">
-        <article class="panel wide"><div class="panel-head"><div><p class="eyebrow">MONTHLY PERFORMANCE</p><h2>Financial overview</h2></div><span class="live-dot">LIVE</span></div><div class="chart" id="financeChart"></div></article>
-        <article class="panel"><div class="panel-head"><div><p class="eyebrow">FLEET STATUS</p><h2>Utilisation</h2></div></div><div id="fleetStatus" class="status-list"></div></article>
-        <article class="panel"><div class="panel-head"><div><p class="eyebrow">NETWORK</p><h2>Top routes</h2></div></div><div id="topRoutes" class="status-list"></div></article>
-        <article class="panel wide"><div class="panel-head"><div><p class="eyebrow">COMPANY ACTIVITY</p><h2>News feed</h2></div><button id="clearLog" class="text-btn">Clear</button></div><div id="newsFeed" class="news-feed"></div></article>
-      </div>
+      <div class="stat-grid"><article class="stat"><span>Available cash</span><strong id="cash">£10,000,000</strong><small id="profitTrend">Start-up position</small></article><article class="stat"><span>Reputation</span><strong id="reputation">50</strong><small id="reputationLabel">Growing airline</small></article><article class="stat"><span>Fleet</span><strong id="fleetCount">0 aircraft</strong><small id="utilization">No aircraft operating</small></article><article class="stat"><span>Network</span><strong id="routeCount">0 routes</strong><small id="networkScore">Build your network</small></article></div>
+      <div class="dashboard-grid"><article class="panel wide"><div class="panel-head"><div><p class="eyebrow">MONTHLY PERFORMANCE</p><h2>Financial overview</h2></div><span class="live-dot">LIVE</span></div><div class="chart" id="financeChart"></div></article><article class="panel"><div class="panel-head"><div><p class="eyebrow">FLEET STATUS</p><h2>Utilisation</h2></div></div><div id="fleetStatus" class="status-list"></div></article><article class="panel"><div class="panel-head"><div><p class="eyebrow">NETWORK</p><h2>Top routes</h2></div></div><div id="topRoutes" class="status-list"></div></article><article class="panel wide"><div class="panel-head"><div><p class="eyebrow">COMPANY ACTIVITY</p><h2>News feed</h2></div><button id="clearLog" class="text-btn">Clear</button></div><div id="newsFeed" class="news-feed"></div></article></div>
     </section>
-
     <section id="fleet" class="page"><div class="section-head"><div><p class="eyebrow">OWNED AIRCRAFT</p><h2>Fleet management</h2></div></div><div id="fleetGrid" class="card-grid"></div></section>
-
     <section id="market" class="page"><div class="section-head"><div><p class="eyebrow">AIRCRAFT MARKET</p><h2>Aircraft catalogue</h2></div><select id="marketFilter"><option value="all">All types</option><option value="Turboprop">Turboprops</option><option value="Regional">Regional</option><option value="Narrowbody">Narrowbody</option><option value="Widebody">Widebody</option></select></div><div id="marketGrid" class="card-grid"></div></section>
-
     <section id="routes" class="page"><div class="section-head"><div><p class="eyebrow">ROUTE NETWORK</p><h2>Route management</h2></div><input id="routeSearch" type="search" placeholder="Search destinations"></div><div id="routeGrid" class="card-grid"></div></section>
-
-    <section id="finance" class="page">
-      <div class="stat-grid"><article class="stat"><span>Last revenue</span><strong id="revenue">£0</strong></article><article class="stat"><span>Last expenses</span><strong id="expenses">£0</strong></article><article class="stat"><span>Last profit</span><strong id="profit">£0</strong></article><article class="stat"><span>Monthly history</span><strong id="historyCount">0</strong></article></div>
-      <article class="panel"><div class="panel-head"><div><p class="eyebrow">LEDGER</p><h2>Financial history</h2></div></div><div id="ledger" class="ledger"></div></article>
-    </section>
-
+    <section id="finance" class="page"><div class="stat-grid"><article class="stat"><span>Last revenue</span><strong id="revenue">£0</strong></article><article class="stat"><span>Last expenses</span><strong id="expenses">£0</strong></article><article class="stat"><span>Last profit</span><strong id="profit">£0</strong></article><article class="stat"><span>Monthly history</span><strong id="historyCount">0</strong></article></div><article class="panel"><div class="panel-head"><div><p class="eyebrow">LEDGER</p><h2>Financial history</h2></div></div><div id="ledger" class="ledger"></div></article></section>
     <section id="world" class="page"><div class="section-head"><div><p class="eyebrow">GLOBAL NETWORK</p><h2>Airport map</h2></div></div><div id="worldMap" class="world-map"></div></section>
-
     <footer class="footer-bar"><button id="saveGame" class="text-btn">Save game</button><button id="loadGame" class="text-btn">Load game</button><button id="resetGame" class="text-btn danger">New game</button></footer>
   </main>
-
   <div id="toast" class="toast"></div>
-  <script src="data.js"></script><script src="game.js"></script>
+  <script src="data.js"></script>
+  <script src="game.js"></script>
+  <script src="route-art.js"></script>
 </body>
 </html>
