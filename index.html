@@ -1,22 +1,66 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Airline Empire</title>
-
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Airline Empire</title>
+<link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
+<div class="header">
     <h1>✈ Airline Empire</h1>
+    <p>Build your airline from a small regional operator to a global aviation empire.</p>
+</div>
 
-    <p>Welcome CEO.</p>
+<div class="dashboard">
 
-    <button onclick="startGame()">
-        Start Game
+    <div class="card">
+        <h2>Cash</h2>
+        <p id="cash">£10,000,000</p>
+    </div>
+
+    <div class="card">
+        <h2>Reputation</h2>
+        <p id="reputation">50</p>
+    </div>
+
+    <div class="card">
+        <h2>Aircraft</h2>
+        <p id="aircraft">0</p>
+    </div>
+
+    <div class="card">
+        <h2>Routes</h2>
+        <p id="routes">0</p>
+    </div>
+
+</div>
+
+<div class="actions">
+
+    <button onclick="leaseAircraft()">
+        Lease ATR72 (£90,000)
     </button>
 
-    <script src="script.js"></script>
+    <button onclick="openRoute()">
+        Open Route
+    </button>
+
+    <button onclick="endMonth()">
+        End Month
+    </button>
+
+</div>
+
+<div class="log">
+    <h2>Company Log</h2>
+    <div id="gameLog">
+        Welcome CEO.
+    </div>
+</div>
+
+<script src="script.js"></script>
 
 </body>
 </html>
