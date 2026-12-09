@@ -1,1 +1,5 @@
-console.log("Airline Empire Loaded");
+function startGame(){
+
+    alert("Welcome to Airline Empire!");
+
+}
