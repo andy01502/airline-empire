@@ -56,7 +56,7 @@ const routeTemplates = [
 ['London','Sydney','Australia',16983,3200000,'https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?auto=format&fit=crop&w=700&q=70',0.91],
 ['London','Cape Town','South Africa',9642,1900000,'https://images.unsplash.com/photo-1580060839134-75a5edca2e99?auto=format&fit=crop&w=700&q=70',0.82],
 ['London','Johannesburg','South Africa',9068,1850000,'https://images.unsplash.com/photo-1584974292709-5c2f0619971b?auto=format&fit=crop&w=700&q=70',0.80],
-['London','Nairobi','Kenya',6773,1500000,'https://images.unsplash.com/photo-1611867967138-0fa17b4e9a2f?auto=format&fit=crop&w=700&q=70',0.79],
+['London','Cape Town','South Africa',9642,1900000,'https://images.unsplash.com/photo-1580060839134-75a5edca2e99?auto=format&fit=crop&w=700&q=70',0.82],
 ['London','Delhi','India',6720,1550000,'https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=700&q=70',0.87],
 ['London','Mumbai','India',7190,1600000,'https://images.unsplash.com/photo-1529253355930-ddbe423a2ac7?auto=format&fit=crop&w=700&q=70',0.88],
 ['London','Bangkok','Thailand',9543,2050000,'https://images.unsplash.com/photo-1508009603885-50cf7c579365?auto=format&fit=crop&w=700&q=70',0.86]
