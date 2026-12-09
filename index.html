@@ -1,74 +1,67 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Airline Empire</title>
-<style>
-:root{--navy:#003366;--blue:#0d6efd;--light:#f4f6f8;--green:#198754;--red:#dc3545}
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:var(--light);color:#17202a}
-.header{background:linear-gradient(135deg,#002b55,var(--navy));color:white;padding:22px 4%}
-.header h1{margin:0}.header p{margin:6px 0 0;opacity:.85}
-.topstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;padding:15px 4%}
-.card{background:white;padding:15px;border-radius:10px;box-shadow:0 2px 6px rgba(0,0,0,.15)}
-.topstats .card{text-align:center}.topstats h3{margin:0 0 8px;color:#52616b}.topstats p{margin:0;font-size:1.25rem;font-weight:bold}
-.tabs{display:flex;flex-wrap:wrap;gap:8px;padding:0 4% 10px}.tabs button{padding:10px 15px;border:none;background:var(--navy);color:white;border-radius:5px}.tabs button:hover{background:#12518a}
-.page{display:none;padding:8px 4% 15px}.active{display:block}button{cursor:pointer}
-.action{background:var(--blue);color:white;border:none;padding:10px 12px;border-radius:5px;margin:5px 5px 5px 0}.action:hover{filter:brightness(.95)}.danger{background:var(--red)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-.aircraft-card,.route-card{border:1px solid #dde3e8;border-radius:8px;padding:12px}.aircraft-card h3,.route-card h3{margin-top:0}.muted{color:#667788}.positive{color:var(--green)}.negative{color:var(--red)}
-.log{background:white;margin:10px 4% 20px;padding:15px;border-radius:10px;max-height:250px;overflow-y:auto}.log h2{margin-top:0}
-.metric-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}.metric{background:#f7f9fb;border-radius:8px;padding:12px}.metric strong{display:block;font-size:1.15rem;margin-top:5px}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#09203f">
+  <title>Airline Empire</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div class="header"><h1>✈ Airline Empire</h1><p>Build your airline from startup to aviation empire.</p></div>
-<div class="topstats">
-<div class="card"><h3>Cash</h3><p id="cash">£10,000,000</p></div>
-<div class="card"><h3>Reputation</h3><p id="reputation">50</p></div>
-<div class="card"><h3>Aircraft</h3><p id="aircraft">0</p></div>
-<div class="card"><h3>Routes</h3><p id="routes">0</p></div>
-<div class="card"><h3>Month</h3><p id="month">Jan 2027</p></div>
-</div>
-<nav class="tabs">
-<button onclick="showPage('dashboard')">Dashboard</button><button onclick="showPage('fleet')">Fleet</button><button onclick="showPage('routesPage')">Routes</button><button onclick="showPage('finance')">Finance</button>
-</nav>
-<section id="dashboard" class="page active"><div class="card"><h2>CEO Dashboard</h2><p id="status">Welcome to Airline Empire.</p><button class="action" onclick="endMonth()">End Month</button><button class="action" onclick="saveGame()">Save Game</button><button class="action" onclick="loadGame()">Load Game</button><button class="action danger" onclick="resetGame()">New Game</button></div></section>
-<section id="fleet" class="page"><div class="card"><h2>Fleet Management</h2><p class="muted">Lease aircraft to expand your operation.</p><div class="grid">
-<div class="aircraft-card"><h3>ATR72</h3><p>Regional turboprop · 72 seats</p><p>Lease cost: £90,000</p><button class="action" onclick="leaseAircraft('ATR72',90000)">Lease ATR72</button></div>
-<div class="aircraft-card"><h3>Dash 8</h3><p>Regional turboprop · 78 seats</p><p>Lease cost: £110,000</p><button class="action" onclick="leaseAircraft('Dash 8',110000)">Lease Dash 8</button></div>
-<div class="aircraft-card"><h3>Embraer 175</h3><p>Regional jet · 88 seats</p><p>Lease cost: £130,000</p><button class="action" onclick="leaseAircraft('Embraer 175',130000)">Lease Embraer 175</button></div>
-</div><h3>Your Aircraft</h3><div id="fleetList" class="grid"></div></div></section>
-<section id="routesPage" class="page"><div class="card"><h2>Route Management</h2><p class="muted">Opening a route requires at least one unassigned aircraft.</p><div class="grid">
-<div class="route-card"><h3>Norwich → Aberdeen</h3><p>Monthly revenue: £150,000</p><button class="action" onclick="addRoute('Norwich-Aberdeen')">Open Route</button></div>
-<div class="route-card"><h3>Norwich → Manchester</h3><p>Monthly revenue: £150,000</p><button class="action" onclick="addRoute('Norwich-Manchester')">Open Route</button></div>
-<div class="route-card"><h3>Norwich → Dublin</h3><p>Monthly revenue: £150,000</p><button class="action" onclick="addRoute('Norwich-Dublin')">Open Route</button></div>
-</div><h3>Active Routes</h3><div id="routeList"></div></div></section>
-<section id="finance" class="page"><div class="card"><h2>Finance</h2><div class="metric-grid"><div class="metric">Revenue Last Month<strong id="revenue">£0</strong></div><div class="metric">Expenses Last Month<strong id="expenses">£0</strong></div><div class="metric">Profit Last Month<strong id="profit">£0</strong></div></div></div></section>
-<div class="log"><h2>Company Log</h2><div id="log"></div></div>
-<script>
-const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const initialGame=()=>({cash:10000000,reputation:50,aircraft:[],routes:[],month:1,revenue:0,expenses:0,profit:0});
-let game=initialGame();
-function money(value){return '£'+value.toLocaleString()}
-function log(message){const el=document.getElementById('log');el.innerHTML=message+'<br><hr>'+el.innerHTML}
-function showPage(page){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(page).classList.add('active')}
-function monthLabel(){const year=2027+Math.floor((game.month-1)/12);const month=months[(game.month-1)%12];return month+' '+year}
-function update(){
- document.getElementById('cash').innerText=money(game.cash);document.getElementById('reputation').innerText=game.reputation;
- document.getElementById('aircraft').innerText=game.aircraft.length;document.getElementById('routes').innerText=game.routes.length;document.getElementById('month').innerText=monthLabel();
- document.getElementById('revenue').innerText=money(game.revenue);document.getElementById('expenses').innerText=money(game.expenses);document.getElementById('profit').innerText=money(game.profit);
- document.getElementById('fleetList').innerHTML=game.aircraft.length?game.aircraft.map((a,i)=>`<div class="aircraft-card"><h3>${a.type}</h3><p class="muted">Aircraft ${i+1} · ${a.assigned?'Assigned':'Available'}</p></div>`).join(''):'<p class="muted">No aircraft in the fleet.</p>';
- document.getElementById('routeList').innerHTML=game.routes.length?game.routes.map(r=>`<div class="route-card"><h3>${r.name.replace('-',' → ')}</h3><p>Operated by ${r.aircraft.type}</p></div>`).join(''):'<p class="muted">No routes are operating.</p>';
-}
-function leaseAircraft(type,cost){if(game.cash<cost){log('Insufficient cash to lease '+type+'.');return}game.cash-=cost;game.aircraft.push({type,assigned:false});log(type+' leased for '+money(cost)+'.');update()}
-function addRoute(route){if(game.routes.some(r=>r.name===route)){log(route.replace('-',' → ')+' is already operating.');return}const aircraft=game.aircraft.find(a=>!a.assigned);if(!aircraft){log('Need an available aircraft before opening a route.');return}aircraft.assigned=true;game.routes.push({name:route,aircraft});log('Opened route: '+route.replace('-',' → '));update()}
-function endMonth(){const revenue=game.routes.length*150000+game.aircraft.length*50000;const expenses=game.aircraft.length*100000+game.routes.length*25000;const profit=revenue-expenses;game.cash+=profit;game.revenue=revenue;game.expenses=expenses;game.profit=profit;if(profit>0)game.reputation++;else if(profit<0)game.reputation=Math.max(0,game.reputation-1);game.month++;log('Month complete. Profit '+money(profit)+'.');update()}
-function saveGame(){localStorage.setItem('airlineEmpireSave',JSON.stringify(game));log('Game saved successfully.')}
-function loadGame(){const save=localStorage.getItem('airlineEmpireSave');if(save){game=JSON.parse(save);update();log('Game loaded successfully.')}else{log('No saved game was found.')}}
-function resetGame(){if(confirm('Start a new Airline Empire game? This clears the current game.')){game=initialGame();document.getElementById('log').innerHTML='';log('New airline established.');update()}}
-update();
-</script>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark">AE</span><div><strong>Airline Empire</strong><small id="airlineName">Blue Horizon</small></div></div>
+    <nav>
+      <button class="nav-btn active" data-page="dashboard">⌂ <span>Dashboard</span></button>
+      <button class="nav-btn" data-page="fleet">✈ <span>Fleet</span></button>
+      <button class="nav-btn" data-page="market">＋ <span>Aircraft Market</span></button>
+      <button class="nav-btn" data-page="routes">🛫 <span>Routes</span></button>
+      <button class="nav-btn" data-page="finance">£ <span>Finance</span></button>
+      <button class="nav-btn" data-page="world">◎ <span>World</span></button>
+    </nav>
+  </aside>
+
+  <main>
+    <header class="topbar">
+      <div><p class="eyebrow">OPERATIONS OVERVIEW</p><h1 id="pageTitle">Dashboard</h1></div>
+      <div class="top-actions">
+        <div class="month-chip"><small>CURRENT MONTH</small><strong id="monthLabel">Jan 2027</strong></div>
+        <button id="endMonth" class="primary">End month <span>→</span></button>
+      </div>
+    </header>
+
+    <section id="dashboard" class="page active">
+      <div class="stat-grid">
+        <article class="stat"><span>Available cash</span><strong id="cash">£10,000,000</strong><small id="profitTrend">Start-up position</small></article>
+        <article class="stat"><span>Reputation</span><strong id="reputation">50</strong><small id="reputationLabel">Growing airline</small></article>
+        <article class="stat"><span>Fleet</span><strong id="fleetCount">0 aircraft</strong><small id="utilization">No aircraft operating</small></article>
+        <article class="stat"><span>Network</span><strong id="routeCount">0 routes</strong><small id="networkScore">Build your network</small></article>
+      </div>
+
+      <div class="dashboard-grid">
+        <article class="panel wide"><div class="panel-head"><div><p class="eyebrow">MONTHLY PERFORMANCE</p><h2>Financial overview</h2></div><span class="live-dot">LIVE</span></div><div class="chart" id="financeChart"></div></article>
+        <article class="panel"><div class="panel-head"><div><p class="eyebrow">FLEET STATUS</p><h2>Utilisation</h2></div></div><div id="fleetStatus" class="status-list"></div></article>
+        <article class="panel"><div class="panel-head"><div><p class="eyebrow">NETWORK</p><h2>Top routes</h2></div></div><div id="topRoutes" class="status-list"></div></article>
+        <article class="panel wide"><div class="panel-head"><div><p class="eyebrow">COMPANY ACTIVITY</p><h2>News feed</h2></div><button id="clearLog" class="text-btn">Clear</button></div><div id="newsFeed" class="news-feed"></div></article>
+      </div>
+    </section>
+
+    <section id="fleet" class="page"><div class="section-head"><div><p class="eyebrow">OWNED AIRCRAFT</p><h2>Fleet management</h2></div></div><div id="fleetGrid" class="card-grid"></div></section>
+
+    <section id="market" class="page"><div class="section-head"><div><p class="eyebrow">AIRCRAFT MARKET</p><h2>Aircraft catalogue</h2></div><select id="marketFilter"><option value="all">All types</option><option value="Turboprop">Turboprops</option><option value="Regional">Regional</option><option value="Narrowbody">Narrowbody</option><option value="Widebody">Widebody</option></select></div><div id="marketGrid" class="card-grid"></div></section>
+
+    <section id="routes" class="page"><div class="section-head"><div><p class="eyebrow">ROUTE NETWORK</p><h2>Route management</h2></div><input id="routeSearch" type="search" placeholder="Search destinations"></div><div id="routeGrid" class="card-grid"></div></section>
+
+    <section id="finance" class="page">
+      <div class="stat-grid"><article class="stat"><span>Last revenue</span><strong id="revenue">£0</strong></article><article class="stat"><span>Last expenses</span><strong id="expenses">£0</strong></article><article class="stat"><span>Last profit</span><strong id="profit">£0</strong></article><article class="stat"><span>Monthly history</span><strong id="historyCount">0</strong></article></div>
+      <article class="panel"><div class="panel-head"><div><p class="eyebrow">LEDGER</p><h2>Financial history</h2></div></div><div id="ledger" class="ledger"></div></article>
+    </section>
+
+    <section id="world" class="page"><div class="section-head"><div><p class="eyebrow">GLOBAL NETWORK</p><h2>Airport map</h2></div></div><div id="worldMap" class="world-map"></div></section>
+
+    <footer class="footer-bar"><button id="saveGame" class="text-btn">Save game</button><button id="loadGame" class="text-btn">Load game</button><button id="resetGame" class="text-btn danger">New game</button></footer>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <script src="data.js"></script><script src="game.js"></script>
 </body>
 </html>
