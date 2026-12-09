@@ -1,16 +1,2 @@
-/* Local destination artwork: deliberately no remote photo URL, so route cards always render. */
-.route-scene{height:145px;position:relative;overflow:hidden;background:linear-gradient(180deg,#7fc7e8 0%,#d3edf5 72%,#9dc8bd 72%,#6ca99c 100%)}
-.route-scene .scene-sun{position:absolute;width:44px;height:44px;border-radius:50%;right:15%;top:20px;background:#ffe4a3;box-shadow:0 0 28px rgba(255,235,174,.7)}
-.route-scene .scene-horizon{position:absolute;left:-5%;right:-5%;height:45px;bottom:0;background:linear-gradient(180deg,rgba(49,120,128,.25),rgba(22,87,104,.55));clip-path:polygon(0 40%,15% 15%,31% 45%,48% 10%,65% 38%,80% 8%,100% 35%,100% 100%,0 100%)}
-.route-scene .scene-skyline{position:absolute;bottom:14px;left:8%;color:#214e68;font-family:Arial,sans-serif;font-size:54px;font-weight:900;letter-spacing:7px;line-height:1;text-shadow:0 2px 3px rgba(255,255,255,.35);white-space:nowrap;transform:scaleX(1.7);transform-origin:left bottom}
-.route-scene.scene-1{background:linear-gradient(180deg,#f6bd87,#f5dfb0 69%,#91b8a0 69%,#5f927c)}
-.route-scene.scene-1 .scene-sun{background:#fff1c1;right:24%;top:18px}
-.route-scene.scene-1 .scene-skyline{color:#754e46}
-.route-scene.scene-2{background:linear-gradient(180deg,#96cbe3,#e7e8d1 72%,#9ac1a3 72%,#608f70)}
-.route-scene.scene-2 .scene-skyline{color:#536b65}
-.route-scene.scene-3{background:linear-gradient(180deg,#edaf83,#f8dfb2 66%,#d9b48c 66%,#9a735b)}
-.route-scene.scene-3 .scene-sun{background:#fff0bd;right:18%;top:15px}
-.route-scene.scene-3 .scene-skyline{color:#7b5146}
-.route-scene.scene-4{background:linear-gradient(180deg,#80c4df,#d5e9d8 68%,#9bb48c 68%,#607f62)}
-.route-scene.scene-4 .scene-skyline{color:#365f60}
-.route-scene .route-cities{z-index:3}
+/* Destination photo cards */
+.route-image-wrap{height:145px;overflow:hidden;background:#dce7ef}.route-image{width:100%;height:100%;object-fit:cover;object-position:center}.route-cities{position:absolute;left:22px;right:22px;bottom:16px;color:#fff;font-size:28px;font-weight:800;text-shadow:0 2px 7px rgba(3,18,35,.9)}
