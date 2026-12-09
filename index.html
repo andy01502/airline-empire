@@ -1,66 +1,381 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Airline Empire</title>
-<link rel="stylesheet" href="style.css">
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:#f4f6f8;
+}
+
+.header{
+    background:#003366;
+    color:white;
+    padding:20px;
+}
+
+.topstats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:10px;
+    padding:15px;
+}
+
+.card{
+    background:white;
+    padding:15px;
+    border-radius:10px;
+    box-shadow:0 2px 6px rgba(0,0,0,0.15);
+}
+
+.tabs{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    padding:15px;
+}
+
+.tabs button{
+    padding:10px 15px;
+    border:none;
+    background:#003366;
+    color:white;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.page{
+    display:none;
+    padding:15px;
+}
+
+.active{
+    display:block;
+}
+
+button{
+    cursor:pointer;
+}
+
+.action{
+    background:#0d6efd;
+    color:white;
+    border:none;
+    padding:10px;
+    border-radius:5px;
+    margin:5px;
+}
+
+.log{
+    background:white;
+    margin-top:20px;
+    padding:15px;
+    border-radius:10px;
+    max-height:250px;
+    overflow-y:auto;
+}
+</style>
 </head>
+
 <body>
 
 <div class="header">
-    <h1>✈ Airline Empire</h1>
-    <p>Build your airline from a small regional operator to a global aviation empire.</p>
+<h1>✈ Airline Empire</h1>
+<p>Build your airline from startup to aviation empire.</p>
 </div>
 
-<div class="dashboard">
+<div class="topstats">
 
-    <div class="card">
-        <h2>Cash</h2>
-        <p id="cash">£10,000,000</p>
-    </div>
+<div class="card">
+<h3>Cash</h3>
+<p id="cash">£10,000,000</p>
+</div>
 
-    <div class="card">
-        <h2>Reputation</h2>
-        <p id="reputation">50</p>
-    </div>
+<div class="card">
+<h3>Reputation</h3>
+<p id="reputation">50</p>
+</div>
 
-    <div class="card">
-        <h2>Aircraft</h2>
-        <p id="aircraft">0</p>
-    </div>
+<div class="card">
+<h3>Aircraft</h3>
+<p id="aircraft">0</p>
+</div>
 
-    <div class="card">
-        <h2>Routes</h2>
-        <p id="routes">0</p>
-    </div>
+<div class="card">
+<h3>Routes</h3>
+<p id="routes">0</p>
+</div>
+
+<div class="card">
+<h3>Month</h3>
+<p id="month">Jan 2027</p>
+</div>
 
 </div>
 
-<div class="actions">
+<div class="tabs">
+<button onclick="showPage('dashboard')">Dashboard</button>
+<button onclick="showPage('fleet')">Fleet</button>
+<button onclick="showPage('routesPage')">Routes</button>
+<button onclick="showPage('finance')">Finance</button>
+</div>
 
-    <button onclick="leaseAircraft()">
-        Lease ATR72 (£90,000)
-    </button>
+<div id="dashboard" class="page active">
 
-    <button onclick="openRoute()">
-        Open Route
-    </button>
+<div class="card">
+<h2>CEO Dashboard</h2>
+<p>Welcome to Airline Empire.</p>
 
-    <button onclick="endMonth()">
-        End Month
-    </button>
+<button class="action" onclick="endMonth()">
+End Month
+</button>
+
+<button class="action" onclick="saveGame()">
+Save Game
+</button>
+
+<button class="action" onclick="loadGame()">
+Load Game
+</button>
+
+</div>
+
+</div>
+
+<div id="fleet" class="page">
+
+<div class="card">
+
+<h2>Fleet Management</h2>
+
+<button class="action" onclick="leaseATR()">
+Lease ATR72 (£90,000)
+</button>
+
+<button class="action" onclick="leaseDash()">
+Lease Dash 8 (£110,000)
+</button>
+
+<button class="action" onclick="leaseE175()">
+Lease Embraer 175 (£130,000)
+</button>
+
+<div id="fleetList"></div>
+
+</div>
+
+</div>
+
+<div id="routesPage" class="page">
+
+<div class="card">
+
+<h2>Route Management</h2>
+
+<button class="action" onclick="addRoute('Norwich-Aberdeen')">
+Norwich → Aberdeen
+</button>
+
+<button class="action" onclick="addRoute('Norwich-Manchester')">
+Norwich → Manchester
+</button>
+
+<button class="action" onclick="addRoute('Norwich-Dublin')">
+Norwich → Dublin
+</button>
+
+<div id="routeList"></div>
+
+</div>
+
+</div>
+
+<div id="finance" class="page">
+
+<div class="card">
+
+<h2>Finance</h2>
+
+<p>Revenue Last Month:
+<span id="revenue">£0</span></p>
+
+<p>Expenses Last Month:
+<span id="expenses">£0</span></p>
+
+<p>Profit Last Month:
+<span id="profit">£0</span></p>
+
+</div>
 
 </div>
 
 <div class="log">
-    <h2>Company Log</h2>
-    <div id="gameLog">
-        Welcome CEO.
-    </div>
+<h2>Company Log</h2>
+<div id="log"></div>
 </div>
 
-<script src="script.js"></script>
+<script>
+
+let game = {
+cash:10000000,
+reputation:50,
+aircraft:[],
+routes:[],
+month:1,
+revenue:0,
+expenses:0,
+profit:0
+};
+
+function log(message){
+document.getElementById("log").innerHTML =
+message + "<br><hr>" +
+document.getElementById("log").innerHTML;
+}
+
+function showPage(page){
+
+document.querySelectorAll(".page")
+.forEach(p=>p.classList.remove("active"));
+
+document.getElementById(page)
+.classList.add("active");
+
+}
+
+function update(){
+
+document.getElementById("cash").innerText =
+"£" + game.cash.toLocaleString();
+
+document.getElementById("reputation").innerText =
+game.reputation;
+
+document.getElementById("aircraft").innerText =
+game.aircraft.length;
+
+document.getElementById("routes").innerText =
+game.routes.length;
+
+document.getElementById("fleetList").innerHTML =
+game.aircraft.join("<br>");
+
+document.getElementById("routeList").innerHTML =
+game.routes.join("<br>");
+
+document.getElementById("revenue").innerText =
+"£" + game.revenue.toLocaleString();
+
+document.getElementById("expenses").innerText =
+"£" + game.expenses.toLocaleString();
+
+document.getElementById("profit").innerText =
+"£" + game.profit.toLocaleString();
+}
+
+function leaseATR(){
+game.cash-=90000;
+game.aircraft.push("ATR72");
+log("ATR72 leased.");
+update();
+}
+
+function leaseDash(){
+game.cash-=110000;
+game.aircraft.push("Dash 8");
+log("Dash 8 leased.");
+update();
+}
+
+function leaseE175(){
+game.cash-=130000;
+game.aircraft.push("Embraer 175");
+log("Embraer 175 leased.");
+update();
+}
+
+function addRoute(route){
+
+if(game.aircraft.length===0){
+log("Need aircraft first.");
+return;
+}
+
+if(!game.routes.includes(route)){
+
+game.routes.push(route);
+
+log("Opened route: " + route);
+
+update();
+}
+}
+
+function endMonth(){
+
+let revenue =
+(game.routes.length * 150000) +
+(game.aircraft.length * 50000);
+
+let expenses =
+(game.aircraft.length * 100000) +
+(game.routes.length * 25000);
+
+let profit =
+revenue - expenses;
+
+game.cash += profit;
+
+game.revenue = revenue;
+game.expenses = expenses;
+game.profit = profit;
+
+if(profit>0){
+game.reputation++;
+}
+
+game.month++;
+
+log("Month complete. Profit £" +
+profit.toLocaleString());
+
+update();
+}
+
+function saveGame(){
+
+localStorage.setItem(
+"airlineEmpireSave",
+JSON.stringify(game)
+);
+
+log("Game Saved");
+}
+
+function loadGame(){
+
+let save =
+localStorage.getItem(
+"airlineEmpireSave"
+);
+
+if(save){
+
+game = JSON.parse(save);
+
+update();
+
+log("Game Loaded");
+}
+}
+
+update();
+
+</script>
 
 </body>
 </html>
